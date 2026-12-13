@@ -1,5 +1,7 @@
 # Dimzzy E-Commerce
 
+**Commercial Release v1.0.0** — Distributed by **Velora ID** (*Your Digital Solution Partner*)
+
 E-Commerce platform with gamification-based coupon system and QRIS payment integration.
 
 ## Overview
@@ -55,7 +57,7 @@ Dimzzy is a Laravel-based e-commerce application that rewards customers with dis
 ### Local Development Setup
 
 ```bash
-git clone https://github.com/mahinutsmannawawi20-svg/Dimzzy-E-Commerce.git
+git clone --branch commercial https://github.com/velora-1d/Dimzzy-E-Commerce.git
 cd Dimzzy-E-Commerce
 
 composer install
@@ -174,7 +176,17 @@ GET https://yogateway.web.id/api.php?action=checkstatus&apikey={key}&trxid={trxi
 
 ## Testing
 
-### Coupon System Test
+### Automated Test Suite
+
+Run the Laravel/Pest test suite (uses in-memory SQLite by default via `phpunit.xml`):
+
+```bash
+php artisan test
+```
+
+### Manual Flow Verification
+
+#### Coupon System Test
 ```bash
 # Access game interface
 http://localhost:8000/pingpong
@@ -184,7 +196,7 @@ http://localhost:8000/pingpong
 http://localhost:8000/my-coupons
 ```
 
-### Payment Flow Test
+#### Payment Flow Test
 ```bash
 # Add products to cart
 # Apply test coupon
@@ -211,11 +223,18 @@ http://localhost:8000/my-coupons
 
 ## License
 
-Proprietary and confidential.
+Commercial release notice: see [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) (final commercial terms `PENDING OWNER APPROVAL`).
+Third-party open-source attributions: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-## Author
+## Original Author & Commercial Support
 
-Mahinu Tsmann Awawi
+- **Original Author:** Mahinu Tsmann Awawi
+- **Commercial Distributor:** Velora ID — *Your Digital Solution Partner*
+  - **Website:** https://ve-lora.my.id
+  - **GitHub:** https://github.com/velora-1d
+  - **WhatsApp:** 085117776596
+  - **Email:** velora648@gmail.com
+  - **Location:** Bandung, Indonesia
 
 ## Acknowledgments
 

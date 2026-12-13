@@ -14,8 +14,8 @@
 - SSL Certificate (Let's Encrypt)
 
 **Server Info:**
-- IP: 72.62.124.123
-- Domain: dimzzy.my.id
+- IP: `<SERVER_IP>`
+- Domain: `<YOUR_DOMAIN>`
 - User: root
 
 ---
@@ -24,7 +24,7 @@
 
 ### 1.1 Connect to VPS
 ```bash
-ssh root@72.62.124.123
+ssh root@<SERVER_IP>
 ```
 
 ### 1.2 Update System
