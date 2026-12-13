@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased - 2026-12-13
+
+- Add a local UI preview, a manifest-based stack diagram, asset sources, and verification evidence to the commercial README.
+- Keep deployment, ZIP packaging, remote push, and final commercial terms pending.
+
 All notable changes to **Dimzzy E-Commerce** for commercial release readiness are documented in this file.
 
 ## [1.0.0] - 2026-12-13

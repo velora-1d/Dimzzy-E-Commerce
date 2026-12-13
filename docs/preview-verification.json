@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Asia/Jakarta",
+  "product": "Velora-E-Commerce",
+  "scope": "unauthenticated local preview only",
+  "http": {
+    "route": "/admin/login",
+    "status": 200
+  },
+  "page_errors": [],
+  "assets": {
+    "ui-preview.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "0b603726f93d54c00695bce7ca48b74f17bb297e20a745f99befd85a13cb358f"
+    },
+    "stack-diagram.png": {
+      "width": 2000,
+      "height": 1080,
+      "sha256": "41e61ebfe520cf618c33ebbeb48e3b5f9d9426aa8ddc67b714fc17f66f233191"
+    }
+  },
+  "checks": [],
+  "source_commit": "9a07c159818e05da7c6f0f296bc710af65f16a3f"
+}

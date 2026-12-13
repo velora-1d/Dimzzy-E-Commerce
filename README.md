@@ -1,12 +1,34 @@
-# Dimzzy E-Commerce
+# Velora E-Commerce
 
-**Commercial Release v1.0.0** — Distributed by **Velora ID** (*Your Digital Solution Partner*)
+**Commercial Release v1.0.0** - Distributed by **Velora ID** (*Your Digital Solution Partner*)
 
 E-Commerce platform with gamification-based coupon system and QRIS payment integration.
 
+## Preview aplikasi dan stack
+
+Tampilan `/admin/login` diambil dari aplikasi lokal pada 13 Desember 2026, tanpa login atau data operasional. Integrasi eksternal dan alur setelah login belum diuji pada preview ini.
+
+![Preview Velora E-Commerce](docs/assets/ui-preview.png)
+
+### Stack diagram
+
+![Stack Velora E-Commerce](docs/assets/stack-diagram.png)
+
+Diagram menunjukkan dependensi yang dideklarasikan di `package.json` dan `composer.json`. Garis putus-putus menunjukkan hubungan dependensi, bukan bukti panggilan runtime atau deployment.
+
+| Komponen | Versi/rentang pada manifest |
+|---|---|
+| PHP / Blade | `^8.2` |
+| Laravel | `^12.0` |
+| Eloquent | `^12.0` |
+| Tailwind CSS | `^4.0.0` |
+| Vite | `^7.0.7` |
+
+Lihat [hasil verifikasi preview](docs/VERIFICATION.md) dan [sumber aset diagram](docs/ASSET-SOURCES.md). Folder paket ini bernama `Velora-E-Commerce`; nama remote GitHub pada panduan clone mengikuti repositori asal.
+
 ## Overview
 
-Dimzzy is a Laravel-based e-commerce application that rewards customers with discount coupons for playing mini-games. The platform integrates with YoGateway for seamless QRIS payment processing.
+Dimzzy is a Laravel-based e-commerce application that rewards customers with discount coupons for playing mini-games. The platform integrates with YoGateway for QRIS payment processing.
 
 ## Key Features
 
@@ -250,7 +272,7 @@ Third-party open-source attributions: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-N
 ## Original Author & Commercial Support
 
 - **Original Author:** Mahinu Tsmann Awawi
-- **Commercial Distributor:** Velora ID — *Your Digital Solution Partner*
+- **Commercial Distributor:** Velora ID - *Your Digital Solution Partner*
   - **Website:** https://ve-lora.my.id
   - **GitHub:** https://github.com/velora-1d
   - **WhatsApp:** 085117776596
@@ -263,3 +285,13 @@ Third-party open-source attributions: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-N
 - YoGateway Payment Gateway
 - Bootstrap CSS Framework
 - Font Awesome Icons
+
+## Deployment guide
+
+Build frontend assets with `npm run build`, point the PHP web server at `public/`, and configure a dedicated database, HTTPS, application key, and `APP_DEBUG=false`. Apply reviewed migrations through the release procedure after a backup. Configure YoGateway credentials through environment variables and verify checkout/webhooks in a sandbox before accepting payments.
+
+## Troubleshooting
+
+- Missing assets: verify `public/build/manifest.json` after the build and serve from `public/`.
+- Database errors: check the configured PDO driver, database connection, and migration status.
+- QRIS failures: check sandbox gateway configuration and callback handling. The documentation preview does not exercise payments.
