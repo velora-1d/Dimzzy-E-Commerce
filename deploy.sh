@@ -16,13 +16,14 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
-# Configuration
-PROJECT_DIR="/var/www/dimzzy"
-REPO_URL="https://github.com/mahinutsmannawawi20-svg/Dimzzy-E-Commerce.git"
-DB_NAME="dimzzy_db"
-DB_USER="dimzzy_user"
-DB_PASS="Dimzzy2025Secure!"
-DOMAIN="dimzzy.my.id"
+# Configuration (override via environment variables; never hardcode secrets)
+PROJECT_DIR="${PROJECT_DIR:-/var/www/dimzzy}"
+REPO_URL="${REPO_URL:-https://github.com/velora-1d/Dimzzy-E-Commerce.git}"
+DB_NAME="${DB_NAME:-dimzzy_db}"
+DB_USER="${DB_USER:-dimzzy_user}"
+DB_PASS="${DB_PASS:?Error: Set DB_PASS environment variable before running deploy.sh}"
+DOMAIN="${DOMAIN:-your-domain.com}"
+CERTBOT_EMAIL="${CERTBOT_EMAIL:-velora648@gmail.com}"
 
 echo -e "${YELLOW}Step 1: Checking existing projects...${NC}"
 ls -la /var/www/ | grep -v "^total" | grep -v "^d"
@@ -66,7 +67,13 @@ echo -e "${GREEN}✓ Environment configured${NC}"
 echo ""
 
 echo -e "${YELLOW}Step 5: Creating database...${NC}"
-mysql -u root -p"Mahin-200601" <<MYSQL_SCRIPT
+MYSQL_CMD=(mysql -u root)
+if [ -n "${MYSQL_ROOT_PASSWORD:-}" ]; then
+    MYSQL_CMD+=(-p"${MYSQL_ROOT_PASSWORD}")
+else
+    MYSQL_CMD+=(-p)
+fi
+"${MYSQL_CMD[@]}" <<MYSQL_SCRIPT
 CREATE DATABASE IF NOT EXISTS $DB_NAME CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER IF NOT EXISTS '$DB_USER'@'localhost' IDENTIFIED BY '$DB_PASS';
 GRANT ALL PRIVILEGES ON $DB_NAME.* TO '$DB_USER'@'localhost';
@@ -141,7 +148,7 @@ echo -e "${GREEN}✓ Nginx configured${NC}"
 echo ""
 
 echo -e "${YELLOW}Step 10: Installing SSL certificate...${NC}"
-certbot --nginx -d $DOMAIN -d www.$DOMAIN --non-interactive --agree-tos --email mahinutsmannawawi20@gmail.com || echo "SSL installation skipped (may need manual setup)"
+certbot --nginx -d $DOMAIN -d www.$DOMAIN --non-interactive --agree-tos --email "$CERTBOT_EMAIL" || echo "SSL installation skipped (may need manual setup)"
 echo -e "${GREEN}✓ SSL configured${NC}"
 echo ""
 

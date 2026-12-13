@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'yogateway' => [
+        'api_key' => env('YOGATEWAY_API_KEY'),
+        'base_url' => env('YOGATEWAY_BASE_URL', 'https://yogateway.web.id/api.php'),
+    ],
+
 ];

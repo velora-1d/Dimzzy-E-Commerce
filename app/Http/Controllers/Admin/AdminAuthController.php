@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Admin;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class AdminAuthController extends Controller
@@ -14,6 +14,7 @@ class AdminAuthController extends Controller
         if (session()->has('admin_id')) {
             return redirect()->route('admin.dashboard');
         }
+
         return view('admin.login');
     }
 
@@ -27,6 +28,7 @@ class AdminAuthController extends Controller
         $admin = Admin::where('email', $request->email)->first();
 
         if ($admin && Hash::check($request->password, $admin->password)) {
+            $request->session()->regenerate();
             session([
                 'admin_id' => $admin->id,
                 'admin_name' => $admin->name,
@@ -39,9 +41,12 @@ class AdminAuthController extends Controller
         return back()->with('error', 'Invalid credentials');
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
         session()->forget(['admin_id', 'admin_name', 'admin_email']);
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return redirect()->route('admin.login')->with('success', 'Logged out successfully');
     }
 }

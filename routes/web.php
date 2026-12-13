@@ -1,18 +1,19 @@
 <?php
 
-use App\Models\Products;
-use App\Http\Controllers\ScoreMinigameController;
-use App\Http\Controllers\CouponController;
+use App\Helpers\WishlistHelper;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CouponController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\ScoreMinigameController;
 use App\Http\Controllers\WishlistController;
-use App\Helpers\WishlistHelper;
+use App\Models\Products;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $products = Products::all();
     $wishlistCount = WishlistHelper::getWishlistCount();
+
     return view('welcome', compact('products', 'wishlistCount'));
 });
 
@@ -33,13 +34,21 @@ Route::get('/dimzzsnake', function () {
 Route::view('/minigames', 'minigames')->name('minigames');
 
 // Score & Coupon Generation
-Route::post('/save-score', [ScoreMinigameController::class, 'store'])->name('score.save');
+Route::post('/save-score', [ScoreMinigameController::class, 'store'])
+    ->middleware('throttle:15,1')
+    ->name('score.save');
 
 // Coupon Routes
-Route::post('/coupons/generate', [CouponController::class, 'generate'])->name('coupons.generate');
+Route::post('/coupons/generate', [CouponController::class, 'generate'])
+    ->middleware('throttle:15,1')
+    ->name('coupons.generate');
 Route::get('/my-coupons', [CouponController::class, 'myCoupons'])->name('coupons.index');
-Route::post('/coupons/validate', [CouponController::class, 'validate'])->name('coupons.validate');
-Route::post('/coupons/apply', [CouponController::class, 'apply'])->name('coupons.apply');
+Route::post('/coupons/validate', [CouponController::class, 'validate'])
+    ->middleware('throttle:20,1')
+    ->name('coupons.validate');
+Route::post('/coupons/apply', [CouponController::class, 'apply'])
+    ->middleware('throttle:15,1')
+    ->name('coupons.apply');
 
 // Cart Routes
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
@@ -68,27 +77,27 @@ Route::post('/cart/checkout', [CartController::class, 'checkout'])->name('cart.c
 
 // Admin Routes
 use App\Http\Controllers\Admin\AdminAuthController;
-use App\Http\Controllers\Admin\AdminDashboardController;
-use App\Http\Controllers\Admin\AdminProductController;
-use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminCouponController;
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminOrderController;
+use App\Http\Controllers\Admin\AdminProductController;
 
 Route::prefix('admin')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
-    Route::post('/login', [AdminAuthController::class, 'login']);
+    Route::post('/login', [AdminAuthController::class, 'login'])->middleware('throttle:5,1');
     Route::post('/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
-    
+
     Route::middleware('admin')->group(function () {
         Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
-        
+
         // Products
         Route::resource('products', AdminProductController::class)->names('admin.products');
-        
+
         // Orders
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('admin.orders.index');
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('admin.orders.show');
         Route::put('/orders/{order}', [AdminOrderController::class, 'update'])->name('admin.orders.update');
-        
+
         // Coupons
         Route::resource('coupons', AdminCouponController::class)->names('admin.coupons');
     });

@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ScoreMinigame;
 use App\Models\Coupon;
-use Illuminate\Http\Request;
+use App\Models\ScoreMinigame;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class ScoreMinigameController extends Controller
 {
@@ -13,7 +13,7 @@ class ScoreMinigameController extends Controller
     {
         $request->validate([
             'player_name' => 'required|string|max:100',
-            'score' => 'required|integer',
+            'score' => 'required|integer|min:0|max:1000000',
             'game_type' => 'required|in:pingpong,snake',
         ]);
 
@@ -21,7 +21,7 @@ class ScoreMinigameController extends Controller
             // Save score
             ScoreMinigame::create([
                 'player_name' => $request->player_name,
-                'score' => $request->score
+                'score' => $request->score,
             ]);
 
             $response = [
@@ -33,8 +33,8 @@ class ScoreMinigameController extends Controller
             if ($request->score >= 1000) {
                 // Check daily limit (max 3 coupons per day)
                 $todayCoupons = Coupon::forPlayer($request->player_name)
-                                     ->today()
-                                     ->count();
+                    ->today()
+                    ->count();
 
                 if ($todayCoupons < 3) {
                     // Calculate discount percentage
@@ -59,7 +59,7 @@ class ScoreMinigameController extends Controller
                         'code' => $coupon->code,
                         'discount_percentage' => $coupon->discount_percentage,
                         'expired_at' => $coupon->expired_at->format('d M Y'),
-                        'min_purchase' => number_format((float)$coupon->min_purchase, 0, ',', '.'),
+                        'min_purchase' => number_format((float) $coupon->min_purchase, 0, ',', '.'),
                     ];
                 } else {
                     $response['message'] = 'Kamu sudah mendapatkan 3 kupon hari ini! Coba lagi besok ya 😊';
@@ -69,10 +69,11 @@ class ScoreMinigameController extends Controller
             return response()->json($response);
 
         } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::error('Coupon Gen Error: ' . $e->getMessage());
+            \Illuminate\Support\Facades\Log::error('Coupon Gen Error: '.$e->getMessage());
+
             return response()->json([
                 'success' => false,
-                'message' => 'SYSTEM ERROR: ' . $e->getMessage() . ' on line ' . $e->getLine()
+                'message' => 'Terjadi kesalahan sistem. Silakan coba lagi.',
             ], 500);
         }
     }

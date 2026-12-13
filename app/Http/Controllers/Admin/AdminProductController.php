@@ -12,6 +12,7 @@ class AdminProductController extends Controller
     public function index()
     {
         $products = Products::latest()->paginate(10);
+
         return view('admin.products.index', compact('products'));
     }
 
@@ -28,11 +29,11 @@ class AdminProductController extends Controller
             'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $data = $request->all();
+        $data = $request->only(['nama_produk', 'harga']);
 
         if ($request->hasFile('foto')) {
             $imagePath = $request->file('foto')->store('products', 'public');
-            $data['foto'] = 'storage/' . $imagePath;
+            $data['foto'] = 'storage/'.$imagePath;
         }
 
         Products::create($data);
@@ -43,20 +44,21 @@ class AdminProductController extends Controller
     public function edit($id)
     {
         $product = Products::findOrFail($id);
+
         return view('admin.products.edit', compact('product'));
     }
 
     public function update(Request $request, $id)
     {
         $product = Products::findOrFail($id);
-        
+
         $request->validate([
             'nama_produk' => 'required|string|max:255',
             'harga' => 'required|numeric|min:0',
             'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $data = $request->all();
+        $data = $request->only(['nama_produk', 'harga']);
 
         if ($request->hasFile('foto')) {
             // Delete old image if exists
@@ -64,9 +66,9 @@ class AdminProductController extends Controller
                 $oldPath = str_replace('storage/', '', $product->foto);
                 Storage::disk('public')->delete($oldPath);
             }
-            
+
             $imagePath = $request->file('foto')->store('products', 'public');
-            $data['foto'] = 'storage/' . $imagePath;
+            $data['foto'] = 'storage/'.$imagePath;
         }
 
         $product->update($data);
@@ -77,13 +79,14 @@ class AdminProductController extends Controller
     public function destroy($id)
     {
         $product = Products::findOrFail($id);
-        
+
         if ($product->foto) {
             $oldPath = str_replace('storage/', '', $product->foto);
             Storage::disk('public')->delete($oldPath);
         }
-        
+
         $product->delete();
+
         return redirect()->route('admin.products.index')->with('success', 'Product deleted successfully');
     }
 }
