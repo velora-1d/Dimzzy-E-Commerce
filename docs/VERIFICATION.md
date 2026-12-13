@@ -1,34 +1,26 @@
-# Verifikasi preview: Velora E-Commerce
+# Preview verification — Velora-E-Commerce
 
-Tanggal: 2026-12-13 (Asia/Jakarta).
+Date: 2026-12-14. Status: **CAPTURED**. Source revision: `ed41099470a882b0915a1feab1b82ca991661dac`.
 
-Revisi source saat capture: `9a07c159818e05da7c6f0f296bc710af65f16a3f`.
+## Bahasa Indonesia
 
-## Hasil aktual
+Preview ini diambil dari aplikasi lokal melalui browser. Logo README menggunakan file pemilik yang disalin identik. Screenshot login lama tetap menjadi bukti historis dan tidak dihitung sebagai preview utama. Pengujian ini tidak memperbarui status QA/legal seluruh produk.
 
-- GET `/admin/login`: HTTP 200.
-- Screenshot: [ui-preview.png](assets/ui-preview.png), viewport 1440 x 1000.
-- Browser: Chromium headless melalui Playwright, konteks browser baru, tanpa sesi login tersimpan.
-- Error JavaScript halaman yang tercatat: 0.
-- Diagram: [stack-diagram.png](assets/stack-diagram.png), dirender dari HTML dengan Chromium pada skala 2.
-- Versi dalam diagram berasal dari manifest repository, bukan klaim versi produksi.
+## English
 
-## Lingkungan dan batas verifikasi
+These previews were captured from the running local application. README logos retain the owner-provided bytes. The previous login screenshot is historical evidence and is not counted as a main-feature preview. This work does not revalidate the full product QA or legal status.
 
-Kredensial dummy dan target database lokal dipakai untuk preview; tidak ada login, migrasi, seeder, atau akses database produksi pada sesi ini.
+## Screens / Tampilan
 
-Request browser ke host eksternal diblokir, kecuali stylesheet Bootstrap 5.3.0 dari CDN jsDelivr yang memang dirujuk halaman login. Font atau aset eksternal yang tidak tersedia dapat berbeda dari instalasi yang terhubung internet. Ini adalah smoke test halaman publik/login, bukan pengujian E2E, pembayaran, hak akses, isolasi tenant, atau seluruh fitur aplikasi.
+| Route | Screenshot | HTTP | Dimensions |
+|---|---|---|---|
+| `/` | [PNG](assets/overview.png) | 200 | 1600×1000 |
+| `/produk` | [PNG](assets/feature-main.png) | 200 | 1600×1000 |
+| `/minigames` | [PNG](assets/feature-result.png) | 200 | 1600×1000 |
 
-Perubahan sesi ini berfokus pada dokumentasi dan aset.
+## Evidence and limitations / Bukti dan batas pengujian
 
+- Six synthetic demo products use product photographs already bundled in public/images/products. Screens cover homepage, catalog and the mini-game selection screen. Public CDN scripts were allowed to load; the earlier blocked-jQuery capture was replaced. Admin login, game scoring, coupons and live QRIS payments were not verified.
 
-
-Server preview yang dibuat sesi ini sudah dihentikan. File environment sementara dikembalikan ke kondisi sebelum capture.
-
-## Status rilis
-
-Screenshot yang berhasil tidak mengubah hasil QA, temuan keamanan, atau keputusan lisensi dari audit sebelumnya. Ketentuan komersial tetap `PENDING OWNER APPROVAL`; harga belum disetujui dan `marketing_approved: false`. Commit sesi ini hanya lokal pada branch `commercial`. Tidak ada push, deployment, atau ZIP baru.
-
-## Bukti aset
-
-Lihat [preview-verification.json](preview-verification.json) untuk route, dimensi, dan checksum aset; [ASSET-SOURCES.md](ASSET-SOURCES.md) memuat sumber logo diagram.
+Checksums, viewport and source revision: [preview-verification.json](preview-verification.json). No passwords, session cookies or database credentials are included.
+No push, deployment, ZIP regeneration or owner license/pricing approval was performed.

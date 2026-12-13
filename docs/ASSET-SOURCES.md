@@ -17,3 +17,7 @@ Geist dan JetBrains Mono berasal dari font bawaan skill, dengan lisensi SIL OFL 
 Logo pada README memakai berkas `logo 1 velora.jpg` yang disediakan pemilik, disalin tanpa perubahan ke `assets/velora-logo.jpg`. Logo teknologi pada diagram mengidentifikasi masing-masing teknologi.
 
 SHA-256: `6855e36ca08b4fa8c8f6432546a8f82553f4f07e367127943b8b94a638fad6db`.
+
+## Main feature previews — 2026-12-14
+
+Captured directly from this application in a private local sandbox. No image generation or screenshot retouching. See VERIFICATION.md for data/asset provenance and limitations. The owner logo remains byte-identical.

@@ -1,3 +1,9 @@
+## 2026-12-14 — Bilingual documentation and feature previews
+
+- Added matching Indonesian/English README files with language links and the owner logo.
+- Added three browser captures of actual feature screens with route, revision and SHA-256 evidence.
+- Updated verification notes; production integrations and prior QA/legal status remain unverified.
+
 # Changelog
 
 ## Unreleased - 2026-12-13

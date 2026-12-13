@@ -1,31 +1,70 @@
 {
-  "date": "2026-12-13",
-  "timezone": "Asia/Jakarta",
+  "date": "2026-12-14",
   "product": "Velora-E-Commerce",
-  "scope": "unauthenticated local preview only",
-  "http": {
-    "route": "/admin/login",
-    "status": 200
+  "scope": "local main-feature documentation preview",
+  "status": "CAPTURED",
+  "source_commit": "ed41099470a882b0915a1feab1b82ca991661dac",
+  "browser": "Chromium via Playwright",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
   },
-  "page_errors": [],
-  "assets": {
-    "ui-preview.png": {
-      "width": 1440,
+  "screens": [
+    {
+      "route": "/",
+      "file": "overview.png",
+      "status": 200,
+      "title": "Beranda toko",
+      "width": 1600,
       "height": 1000,
-      "sha256": "0b603726f93d54c00695bce7ca48b74f17bb297e20a745f99befd85a13cb358f"
+      "sha256": "0aa7673b70e9304219939f68c50a8bcafd205111b4fe9e47ab62327177e7c6ae"
     },
-    "stack-diagram.png": {
-      "width": 2000,
-      "height": 1080,
-      "sha256": "41e61ebfe520cf618c33ebbeb48e3b5f9d9426aa8ddc67b714fc17f66f233191"
+    {
+      "route": "/produk",
+      "file": "feature-main.png",
+      "status": 200,
+      "title": "Katalog produk demo",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "a9f1682d2fcd58c820e58c0d233c07b3a18b01e6040330abb2fbf5ed89f82f08"
+    },
+    {
+      "route": "/minigames",
+      "file": "feature-result.png",
+      "status": 200,
+      "title": "Pilihan mini-game dan kupon",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "ff345378fc7ad0c66dd05ce2148a30a921d7beecf61db180c9940cfdb2f09071"
     }
-  },
-  "checks": [],
-  "source_commit": "9a07c159818e05da7c6f0f296bc710af65f16a3f",
-  "brand_logo": {
-    "path": "docs/assets/velora-logo.jpg",
-    "mime_type": "image/jpeg",
-    "sha256": "6855e36ca08b4fa8c8f6432546a8f82553f4f07e367127943b8b94a638fad6db",
-    "source": "Owner-provided logo 1 velora.jpg; copied unchanged"
+  ],
+  "page_errors": [],
+  "authentication": "public screens",
+  "database": "isolated local sandbox; no production data",
+  "limitations": [
+    "Six synthetic demo products use product photographs already bundled in public/images/products. Screens cover homepage, catalog and the mini-game selection screen. Public CDN scripts were allowed to load; the earlier blocked-jQuery capture was replaced. Admin login, game scoring, coupons and live QRIS payments were not verified."
+  ],
+  "qa_status_revalidated": false,
+  "production_integrations_verified": false,
+  "visual_review": "contact-sheet inspection; no screenshot retouching",
+  "previous_preview": {
+    "date": "2026-12-13",
+    "scope": "unauthenticated local preview only",
+    "http": {
+      "route": "/admin/login",
+      "status": 200
+    },
+    "assets": {
+      "ui-preview.png": {
+        "width": 1440,
+        "height": 1000,
+        "sha256": "0b603726f93d54c00695bce7ca48b74f17bb297e20a745f99befd85a13cb358f"
+      },
+      "stack-diagram.png": {
+        "width": 2000,
+        "height": 1080,
+        "sha256": "41e61ebfe520cf618c33ebbeb48e3b5f9d9426aa8ddc67b714fc17f66f233191"
+      }
+    }
   }
 }
