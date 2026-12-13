@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/velora-logo.jpg" alt="Velora ID" width="180" />
+</p>
+
 # Velora E-Commerce
 
 **Commercial Release v1.0.0** - Distributed by **Velora ID** (*Your Digital Solution Partner*)

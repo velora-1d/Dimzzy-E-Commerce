@@ -11,3 +11,9 @@ Diagram dependensi dibuat dengan [stack-diagram](https://github.com/caru-ini/sta
 | vite | [SVG](https://svgl.app/library/vite.svg) | svgl |
 
 Geist dan JetBrains Mono berasal dari font bawaan skill, dengan lisensi SIL OFL 1.1. Garis putus-putus menunjukkan dependensi manifest. Posisi node membedakan klien, aplikasi, serta build/styling agar pembaca dapat membaca stack dari kiri ke kanan.
+
+## Logo Velora ID pada README
+
+Logo pada README memakai berkas `logo 1 velora.jpg` yang disediakan pemilik, disalin tanpa perubahan ke `assets/velora-logo.jpg`. Logo teknologi pada diagram mengidentifikasi masing-masing teknologi.
+
+SHA-256: `6855e36ca08b4fa8c8f6432546a8f82553f4f07e367127943b8b94a638fad6db`.

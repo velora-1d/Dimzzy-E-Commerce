@@ -21,5 +21,11 @@
     }
   },
   "checks": [],
-  "source_commit": "9a07c159818e05da7c6f0f296bc710af65f16a3f"
+  "source_commit": "9a07c159818e05da7c6f0f296bc710af65f16a3f",
+  "brand_logo": {
+    "path": "docs/assets/velora-logo.jpg",
+    "mime_type": "image/jpeg",
+    "sha256": "6855e36ca08b4fa8c8f6432546a8f82553f4f07e367127943b8b94a638fad6db",
+    "source": "Owner-provided logo 1 velora.jpg; copied unchanged"
+  }
 }
