@@ -75,7 +75,28 @@ npm run dev
 
 ### Production Deployment
 
-Refer to [DEPLOYMENT.md](DEPLOYMENT.md) for comprehensive deployment instructions.
+1. **Server & PHP Extensions:** Provision Nginx, MySQL 8.0+ (or MariaDB 10.5+), Composer, Node.js, and PHP 8.2+ with `fpm`, `mysql`, `mbstring`, `xml`, `bcmath`, `curl`, `zip`, and `gd`.
+2. **Install & Build:**
+   ```bash
+   composer install --optimize-autoloader --no-dev
+   npm ci && npm run build
+   ```
+3. **Environment & Permissions:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   # Set APP_ENV=production, APP_DEBUG=false, APP_URL, DB_*, and YOGATEWAY_API_KEY in .env
+   chmod -R 775 storage bootstrap/cache
+   ```
+4. **Migrate & Optimize:**
+   ```bash
+   php artisan migrate --force
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
+   php artisan storage:link
+   ```
+5. **Web Server, SSL & Scheduler:** Point the Nginx `root` to `public/` with `try_files $uri $uri/ /index.php?$query_string;` forwarding `.php` requests to PHP-FPM, enable HTTPS (e.g., via Certbot), and optionally add `* * * * * cd /path/to/app && php artisan schedule:run >> /dev/null 2>&1` to cron.
 
 ## Configuration
 
